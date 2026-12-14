@@ -24,7 +24,7 @@ Wszystkie rezultaty zapisane w bazie zasilają globalną tablicę wyników (Top 
 ## Architektura systemu (Diagramy C4)
 
 ### Poziom 1: Diagram Kontekstu
-![Diagram Kontekstu (Poziom 1)](docs/c1-kontekst.png)
+![Diagram Kontekstu (Poziom 1)](docs/DiagramKontekstu_1.png)
 
 ### Poziom 2: Diagram Kontenerów
-![Diagram Kontenerów (Poziom 2)](docs/c2-kontenery.png)
+![Diagram Kontenerów (Poziom 2)](docs/DiagramKontenerów_2.png)
