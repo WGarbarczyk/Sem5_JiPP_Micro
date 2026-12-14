@@ -1,19 +1,19 @@
 # Sem5_JiPP_Micro
+
 ## Projekt gry na micro:bit
 
-Głównym elementem projektu jest zręcznościowa gra działająca na mikrokontrolerze micro:bit. Rozgrywka polega na ciągłym unikaniu nadciągających przeszkód, a użytkownicy rywalizują o przetrwanie jak najdłuższego czasu na wzór klasycznych automatów. Gdy gracz zakończy swój bieg, wpisuje na urządzeniu swój unikalny identyfikator.
-
+Głównym elementem projektu jest zręcznościowa gra działająca na mikrokontrolerze micro:bit. Rozgrywka polega na ciągłym unikaniu nadciągających przeszkód przy użyciu wbudowanych przycisków, a użytkownicy rywalizują o przetrwanie jak najdłuższego czasu na wzór klasycznych automatów arcade. Po zakończeniu biegu gracz wprowadza bezpośrednio na urządzeniu swój krótki, unikalny identyfikator (nick).
 
 ## Łączność i przesyłanie wyników
 
-Z uwagi na brak modułu bezprzewodowego w micro:bicie, transfer danych do komputera odbywa się za pomocą przewodu USB. Informacja o zdobytym wyniku oraz nicku wędruje przez port szeregowy wprost do otwartej karty w przeglądarce. Obsługa standardu Web Serial pozwala na bezpośredni odczyt tych parametrów przez stronę, bez konieczności instalowania jakichkolwiek dodatkowych programów przez użytkownika. Po pomyślnym odebraniu pakietu danych witryna natychmiast wysyła je dalej, do interfejsu API.
+W celu uproszczenia architektury i wyeliminowania dodatkowych bramek sprzętowych, do komunikacji z komputerem wybrano bezpośrednie połączenie przewodowe USB z wykorzystaniem standardu Web Serial API (transmisja szeregowa UART). Po zakończeniu rozgrywki pakiet danych zawierający identyfikator gracza oraz zdobyty wynik trafia przez port szeregowy wprost do otwartej karty w przeglądarce — bez konieczności instalowania dodatkowego oprogramowania na komputerze.
+
+Witryna po odebraniu ramki danych natychmiast przesyła ją w formacie JSON do interfejsu REST API. Po zapisaniu rekordu serwer zwraca zaktualizowaną czołówkę rankingu, którą przeglądarka odsyła tym samym połączeniem szeregowym z powrotem do mikrokontrolera.
 
 ## Technologia
 
-Logika samej gry jest programowana przy użyciu platformy MakeCode. Część serwerowa (API) oraz interfejs dla użytkownika zostały połączone w jednym projekcie, który oparto na frameworku Next.js. Gromadzenie statystyk i profili graczy zapewni baza danych Microsoft SQL Server, do której będą spływać wszystkie rekordy.
-
+Logika samej gry oraz obsługa matrycy LED i komunikacji szeregowej są programowane przy użyciu platformy MakeCode. Część serwerowa (API) oraz interfejs użytkownika (klient z obsługą Web Serial) zostały połączone w ramach jednego projektu opartego na frameworku Next.js. Za trwałe gromadzenie statystyk, wyników i identyfikatorów graczy odpowiada relacyjna baza danych Microsoft SQL Server.
 
 ## Wizualizacja tablicy liderów
 
-Wszystkie rezultaty zapisane w bazie zasilają główną, globalną tablicę wyników dostępną dla każdego na stronie internetowej. Oprócz tego mikrokontroler posiada funkcję lokalnego informowania o najlepszych – po każdej zakończonej partii na wbudowanej matrycy LED przewijają się pseudonimy trzech topowych graczy. 
-
+Wszystkie rezultaty zapisane w bazie zasilają globalną tablicę wyników (w tym zestawienie Top 10) dostępną publicznie na stronie internetowej. Oprócz tego mikrokontroler realizuje funkcję lokalnego podglądu rywalizacji — po każdej zakończonej partii oraz odebraniu danych zwrotnych na wbudowanej matrycy 5×5 LED przewijają się identyfikatory trzech najlepszych graczy (ograniczenie do podium wynika z zachowania czytelności i krótkiego czasu wyświetlania na ekranie LED).
