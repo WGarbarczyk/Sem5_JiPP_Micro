@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RANKING TOP 10</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>RANKING TOP 10</h1>
+    </header>
+
+    <section class="card">
+      <div class="toolbar">
+        <span id="status" class="status">Ładowanie wyników...</span>
+        <button id="refreshBtn" class="btn" type="button">Odśwież</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Gracz (ID)</th>
+              <th>Wynik</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
