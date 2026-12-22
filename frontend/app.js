@@ -1,5 +1,5 @@
 
-const SUPABASE_URL = "https://jlddrcpkxvbajqltbigj.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://jlddrcpkxvbajqltbigj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_iIHwm82onS8a9pREtS3xQg_yoXszlv1";
 
 const API_URL =
